@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKY BOY — Arcade Flight Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       GAME WRAPPER — contains all screens and the canvas
+  ============================================================ -->
+  <div id="game-wrapper">
+
+    <!-- HUD (shown during gameplay) -->
+    <div id="hud" class="hidden">
+      <div id="hud-left">
+        <span class="hud-label">SCORE</span>
+        <span id="score-display">000000</span>
+      </div>
+      <div id="hud-center">
+        <span id="level-display">LEVEL 1</span>
+      </div>
+      <div id="hud-right">
+        <span class="hud-label">BEST</span>
+        <span id="best-display">000000</span>
+      </div>
+      <!-- Pause button -->
+      <button id="pause-btn" title="Pause (P)">&#9646;&#9646;</button>
+    </div>
+
+    <!-- Canvas — the game renders here -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- ── START SCREEN ── -->
+    <div id="start-screen" class="screen">
+      <div class="screen-inner">
+        <div class="logo-wrap">
+          <div class="logo-sub">PRESENTS</div>
+          <h1 class="logo">SKY<span>BOY</span></h1>
+          <div class="logo-tagline">ARCADE FLIGHT COMBAT</div>
+        </div>
+        <div class="plane-deco">✈</div>
+        <div class="instructions">
+          <p><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> — Move</p>
+          <p><kbd>SPACE</kbd> — Fire &nbsp;|&nbsp; <kbd>P</kbd> — Pause</p>
+          <p class="mobile-hint">📱 Touch controls active on mobile</p>
+        </div>
+        <button class="big-btn" id="start-btn">START FLIGHT</button>
+        <div class="best-score-wrap">
+          BEST SCORE: <span id="start-best">000000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAUSE SCREEN ── -->
+    <div id="pause-screen" class="screen hidden">
+      <div class="screen-inner">
+        <h2 class="pause-title">PAUSED</h2>
+        <button class="big-btn" id="resume-btn">RESUME</button>
+        <button class="big-btn secondary-btn" id="restart-from-pause-btn">RESTART</button>
+      </div>
+    </div>
+
+    <!-- ── GAME OVER SCREEN ── -->
+    <div id="gameover-screen" class="screen hidden">
+      <div class="screen-inner">
+        <h2 class="go-title">MISSION FAILED</h2>
+        <div class="go-scores">
+          <div class="go-score-item">
+            <span class="hud-label">SCORE</span>
+            <span id="final-score">000000</span>
+          </div>
+          <div class="go-score-item">
+            <span class="hud-label">BEST</span>
+            <span id="final-best">000000</span>
+          </div>
+        </div>
+        <div id="new-record-badge" class="hidden">★ NEW RECORD ★</div>
+        <button class="big-btn" id="restart-btn">FLY AGAIN</button>
+        <button class="big-btn secondary-btn" id="menu-btn">MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- Mobile touch controls -->
+    <div id="touch-controls" class="hidden">
+      <div id="dpad">
+        <button class="dpad-btn" id="btn-up">▲</button>
+        <div class="dpad-row">
+          <button class="dpad-btn" id="btn-left">◀</button>
+          <button class="dpad-btn dpad-center" id="btn-fire">🔥</button>
+          <button class="dpad-btn" id="btn-right">▶</button>
+        </div>
+        <button class="dpad-btn" id="btn-down">▼</button>
+      </div>
+    </div>
+
+  </div><!-- /game-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
